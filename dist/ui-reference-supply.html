@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Supply Log - Emergency LAN Mode</title>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                        "emergency-red": "#dc2626",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Emergency LAN Banner -->
+<div class="sticky top-0 z-50 bg-emergency-red text-white py-3 px-6 flex items-center justify-center gap-3 shadow-lg">
+<span class="material-symbols-outlined text-white animate-pulse">wifi_off</span>
+<span class="text-sm font-bold uppercase tracking-widest">Emergency LAN Mode Active – Connected via Local Network</span>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 border-b border-slate-200 dark:border-slate-800 pb-8">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined text-3xl">inventory_2</span>
+</div>
+<div>
+<h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Supply Log</h1>
+<p class="text-slate-500 dark:text-slate-400 font-medium">Real-time inventory tracking and requests</p>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg font-bold transition-all shadow-md active:scale-95 text-lg">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Add Supply</span>
+</button>
+</div>
+<!-- Search and Filter Bar -->
+<div class="mb-6">
+<div class="relative max-w-xl">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="block w-full pl-12 pr-4 py-3 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg focus:ring-primary focus:border-primary text-base" placeholder="Search items, requesters, or status..." type="text"/>
+</div>
+</div>
+<!-- High-Contrast Table Container -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-sm font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Item Name</th>
+<th class="px-6 py-4 text-sm font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Quantity</th>
+<th class="px-6 py-4 text-sm font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Requested By</th>
+<th class="px-6 py-4 text-sm font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-sm font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-5">
+<span class="font-bold text-slate-900 dark:text-white">Medical Gauze (Sterile)</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded font-mono text-slate-700 dark:text-slate-300 font-bold">50 Units</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">AT</div>
+<span class="text-slate-600 dark:text-slate-400">Dr. Aris Thorne</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                    In Transit
+                                </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-5">
+<span class="font-bold text-slate-900 dark:text-white">Oxygen Tank (10L)</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded font-mono text-slate-700 dark:text-slate-300 font-bold">2 Units</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">NM</div>
+<span class="text-slate-600 dark:text-slate-400">Nurse Miller</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                    Completed
+                                </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-5">
+<span class="font-bold text-slate-900 dark:text-white">Saline Solution (500ml)</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded font-mono text-slate-700 dark:text-slate-300 font-bold">100 Units</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">AT</div>
+<span class="text-slate-600 dark:text-slate-400">Dr. Aris Thorne</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-400">
+<span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                                    Pending
+                                </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-5">
+<span class="font-bold text-slate-900 dark:text-white">Surgical Masks (Box of 50)</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded font-mono text-slate-700 dark:text-slate-300 font-bold">500 Units</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">LT</div>
+<span class="text-slate-600 dark:text-slate-400">Logistics Team</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                    In Transit
+                                </span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer -->
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between border-t border-slate-200 dark:border-slate-800">
+<span class="text-sm text-slate-500 dark:text-slate-400 font-medium">Showing 4 of 28 records</span>
+<div class="flex gap-2">
+<button class="p-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- System Stats (Low Profile) -->
+<div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest">System Health</p>
+<p class="text-lg font-bold text-slate-900 dark:text-white">Optimal</p>
+</div>
+</div>
+<div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">lan</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Network</p>
+<p class="text-lg font-bold text-slate-900 dark:text-white">Local Node #04</p>
+</div>
+</div>
+<div class="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined">sync</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Last Sync</p>
+<p class="text-lg font-bold text-slate-900 dark:text-white">2m ago</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button for Mobile -->
+<div class="fixed bottom-6 right-6 md:hidden">
+<button class="w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+</body></html>

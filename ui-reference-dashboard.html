@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Disaster Response MS - Mission Critical Dashboard</title>
+<!-- Tailwind CSS -->
+<!-- Material Symbols Outlined -->
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Utility Top Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-800 px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl font-bold">emergency</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-lg font-black leading-tight tracking-tight uppercase">Disaster Response MS</h1>
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest leading-none">Unified Management System</p>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<!-- High Visibility Status Indicator -->
+<div class="flex items-center bg-primary text-white rounded-lg px-4 h-10 gap-2 shadow-sm">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+</span>
+<span class="text-sm font-bold tracking-wide uppercase">Online – Cloud Mode</span>
+</div>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-700 mx-2"></div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-200">settings</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-200">notifications</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200 dark:border-slate-700">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none text-slate-900 dark:text-white">Op. Control 04</p>
+<p class="text-xs text-slate-500">Logistics Officer</p>
+</div>
+<div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center overflow-hidden border-2 border-primary">
+<img alt="User Profile Avatar" class="w-full h-full" data-alt="Avatar of incident commander user" src="/placeholder.svg"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex flex-col flex-1 px-6 md:px-10 lg:px-20 py-8 max-w-[1440px] mx-auto w-full">
+<!-- Dashboard Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
+<div class="flex flex-col gap-1">
+<h2 class="text-slate-900 dark:text-white text-4xl font-black leading-tight tracking-tight uppercase">Mission Control</h2>
+<div class="flex items-center gap-4">
+<p class="text-slate-500 dark:text-slate-400 text-base font-medium">Real-time Coordination & Field Operations</p>
+<span class="h-1 w-1 rounded-full bg-slate-300"></span>
+<p class="text-slate-500 text-sm font-mono tracking-tighter">ID: INC-9902-X</p>
+</div>
+</div>
+<button class="group flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-black text-lg shadow-xl shadow-red-600/20 transition-all uppercase tracking-wider">
+<span class="material-symbols-outlined font-bold">sos</span>
+                        EMERGENCY SOS BROADCAST
+                    </button>
+</div>
+<!-- Primary High-Utility Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+<!-- Messages Card -->
+<div class="flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-blue-50 dark:bg-blue-900/30 text-primary rounded-lg">
+<span class="material-symbols-outlined text-3xl font-bold">mail</span>
+</div>
+<span class="bg-blue-600 text-white text-xs font-black px-2.5 py-1 rounded-full">24 UNREAD</span>
+</div>
+<h3 class="text-slate-900 dark:text-white text-xl font-black mb-1 uppercase tracking-tight">Messages</h3>
+<p class="text-slate-50 dark:text-slate-400 text-sm mb-6 flex-grow">Secure field communications and HQ dispatch.</p>
+<button class="w-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white py-3 font-bold rounded-lg transition-colors flex items-center justify-center gap-2">
+                                VIEW INBOX <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Supply Requests Card -->
+<div class="flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-amber-50 dark:bg-amber-900/30 text-amber-600 rounded-lg">
+<span class="material-symbols-outlined text-3xl font-bold">package_2</span>
+</div>
+<span class="bg-amber-600 text-white text-xs font-black px-2.5 py-1 rounded-full">12 PENDING</span>
+</div>
+<h3 class="text-slate-900 dark:text-white text-xl font-black mb-1 uppercase tracking-tight">Supply Requests</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-6 flex-grow">Logistics tracking and resource allocation.</p>
+<button class="w-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white py-3 font-bold rounded-lg transition-colors flex items-center justify-center gap-2">
+                                NEW REQUEST <span class="material-symbols-outlined text-sm">add_circle</span>
+</button>
+</div>
+</div>
+<!-- Alerts Card -->
+<div class="flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-red-50 dark:bg-red-900/30 text-red-600 rounded-lg">
+<span class="material-symbols-outlined text-3xl font-bold">emergency_home</span>
+</div>
+<span class="bg-red-600 text-white text-xs font-black px-2.5 py-1 rounded-full">3 ACTIVE</span>
+</div>
+<h3 class="text-slate-900 dark:text-white text-xl font-black mb-1 uppercase tracking-tight">Alerts</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-6 flex-grow">Emergency broadcast management and monitoring.</p>
+<button class="w-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white py-3 font-bold rounded-lg transition-colors flex items-center justify-center gap-2">
+                                ISSUE ALERT <span class="material-symbols-outlined text-sm">campaign</span>
+</button>
+</div>
+</div>
+<!-- Location Card -->
+<div class="flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-6 flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 rounded-lg">
+<span class="material-symbols-outlined text-3xl font-bold">location_on</span>
+</div>
+<span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-full">ACTIVE MAP</span>
+</div>
+<h3 class="text-slate-900 dark:text-white text-xl font-black mb-1 uppercase tracking-tight">Camp Info</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-6 flex-grow">Sector 4 - Alpha Alpha 12. Zone Operational.</p>
+<button class="w-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white py-3 font-bold rounded-lg transition-colors flex items-center justify-center gap-2">
+                                VIEW MAP <span class="material-symbols-outlined text-sm">map</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Recent Activity Feed (Table) -->
+<div class="flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+<div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
+<h3 class="text-slate-900 dark:text-white text-lg font-black uppercase tracking-tight">Recent Activity Log</h3>
+<button class="text-primary text-sm font-bold hover:underline uppercase tracking-widest">Full History</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="text-left bg-slate-50/50 dark:bg-slate-800/30">
+<th class="px-6 py-3 text-[10px] font-black uppercase tracking-widest text-slate-500 border-b border-slate-200 dark:border-slate-800">Timestamp</th>
+<th class="px-6 py-3 text-[10px] font-black uppercase tracking-widest text-slate-500 border-b border-slate-200 dark:border-slate-800">Event Description</th>
+<th class="px-6 py-3 text-[10px] font-black uppercase tracking-widest text-slate-500 border-b border-slate-200 dark:border-slate-800">Priority</th>
+<th class="px-6 py-3 text-[10px] font-black uppercase tracking-widest text-slate-500 border-b border-slate-200 dark:border-slate-800">Status</th>
+<th class="px-6 py-3 text-[10px] font-black uppercase tracking-widest text-slate-500 border-b border-slate-200 dark:border-slate-800 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 text-sm font-mono text-slate-500">10:42:12 AM</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-900 dark:text-slate-200">Supply Request #882: Medical Kits (300 Units)</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded px-2 py-0.5 text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 uppercase">Medium</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 text-sm font-medium">
+<span class="size-2 rounded-full bg-slate-400"></span>
+                                            Pending
+                                        </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-black text-xs uppercase tracking-widest hover:bg-primary/5 px-3 py-1.5 rounded-md transition-all">Review</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 text-sm font-mono text-slate-500">10:35:05 AM</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-900 dark:text-slate-200">New Alert Issued: Flash Flood Warning Zone B</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded px-2 py-0.5 text-xs font-bold bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200 uppercase">Critical</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-sm font-bold">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+                                            Broadcasted
+                                        </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-black text-xs uppercase tracking-widest hover:bg-primary/5 px-3 py-1.5 rounded-md transition-all">Details</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 text-sm font-mono text-slate-500">10:15:33 AM</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-900 dark:text-slate-200">System: Periodic Cloud Sync Complete</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded px-2 py-0.5 text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200 uppercase">Info</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-sm font-bold">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+                                            Success
+                                        </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-black text-xs uppercase tracking-widest hover:bg-primary/5 px-3 py-1.5 rounded-md transition-all">Logs</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Status Bar Footer -->
+<footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-2.5 flex justify-between items-center text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+<div class="flex gap-6">
+<div class="flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                        LOCAL NODE: ACTIVE
+                    </div>
+<div class="flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                        ENCRYPTION: AES-256
+                    </div>
+</div>
+<div class="flex items-center gap-4">
+<span>Uptime: 452h 22m</span>
+<span>v4.1.2-STABLE</span>
+</div>
+</footer>
+</div>
+</div>
+</body></html>
